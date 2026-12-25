@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laptop UI Mockup Template</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="header-top">
+          <div class="badge">Canvas Template</div>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti tema Light/Dark">
+            Dark Mode
+          </button>
+        </div>
+        <h1>Laptop UI Preview</h1>
+        <p>Unggah gambar UI atau screenshot Anda untuk langsung dipasang ke layar laptop perspektif.</p>
+      </header>
+
+      <div class="control-group">
+        <label class="group-label">1. Style Posisi Laptop</label>
+        <div class="segmented-control" id="styleGroup">
+          <button type="button" class="seg-btn active" data-style="style1">Style 1 (Kiri)</button>
+          <button type="button" class="seg-btn" data-style="style2">Style 2 (Depan)</button>
+          <button type="button" class="seg-btn" data-style="style3">Style 3 (Kanan)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="group-label">2. Ukuran MacBook</label>
+        <div class="segmented-control" id="sizeGroup">
+          <button type="button" class="seg-btn" data-size="13">13 inch</button>
+          <button type="button" class="seg-btn active" data-size="15">15 inch</button>
+          <button type="button" class="seg-btn" data-size="16">16 inch</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="group-label">3. Gambar Layar</label>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Unggah gambar layar laptop">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <div class="dropzone-icon">+</div>
+          <div class="dropzone-text">
+            <strong>Klik, seret, atau paste (Ctrl+V)</strong>
+            <span id="fileName">Default: Sample UI Preview</span>
+          </div>
+        </div>
+        <button id="resetSampleBtn" class="btn-link" type="button">Gunakan gambar contoh bawaan</button>
+      </div>
+
+      <div class="control-group">
+        <label class="group-label">4. Mode Ukuran Layar</label>
+        <div class="segmented-control" id="fitModeGroup">
+          <button type="button" class="seg-btn active" data-fit="stretch">Full</button>
+          <button type="button" class="seg-btn" data-fit="cover">Cover</button>
+          <button type="button" class="seg-btn" data-fit="contain">Contain</button>
+        </div>
+      </div>
+
+      <div class="control-group" id="screenBgGroup" style="display: none;">
+        <label class="group-label" for="screenBgColor">Warna Dasar Layar (Contain)</label>
+        <div class="color-row">
+          <input type="color" id="screenBgColor" value="#ffffff" />
+          <span class="color-hex" id="screenBgHex">#ffffff</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="group-label">5. Warna Laptop</label>
+        <div class="finish-controls">
+          <div class="segmented-control cols-2" id="finishGroup">
+            <button type="button" class="seg-btn active" data-finish="space-gray">Space Gray</button>
+            <button type="button" class="seg-btn" data-finish="silver">Silver</button>
+            <button type="button" class="seg-btn" data-finish="midnight">Midnight</button>
+            <button type="button" class="seg-btn" data-finish="black">Black</button>
+          </div>
+          <label class="bg-swatch swatch-custom" id="customFinishSwatch" title="Pilih Warna Laptop Custom">
+            <input type="color" id="customFinishColor" value="#2b2d32" />
+            <span>+</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="group-label">6. Latar Belakang Studio</label>
+        <div class="bg-presets" id="bgPresetGroup">
+          <button type="button" class="bg-swatch active" data-bg="studio-gray" title="Studio Gray" style="background: #a5a5a5;"></button>
+          <button type="button" class="bg-swatch" data-bg="light" title="Light Studio" style="background: #eceef2;"></button>
+          <button type="button" class="bg-swatch" data-bg="dark" title="Dark Studio" style="background: #1b1d22;"></button>
+          <button type="button" class="bg-swatch swatch-transparent" data-bg="transparent" title="Transparan (PNG)"></button>
+          <label class="bg-swatch swatch-custom" title="Pilih Warna Custom">
+            <input type="color" id="customBgColor" value="#a5a5a5" />
+            <span>+</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="group-label">7. Padding Latar Canvas</label>
+        <div class="segmented-control" id="paddingGroup">
+          <button type="button" class="seg-btn" data-pad="tight">Ketat</button>
+          <button type="button" class="seg-btn" data-pad="medium">Sedang</button>
+          <button type="button" class="seg-btn active" data-pad="full">Lega (4:3)</button>
+        </div>
+        <div class="padding-slider-row">
+          <input type="range" id="paddingSlider" min="16" max="420" step="8" value="420" aria-label="Atur padding latar canvas" />
+          <span class="color-hex" id="paddingValue">Penuh</span>
+        </div>
+      </div>
+
+      <div class="control-group toggle-row">
+        <label class="group-label" for="glareToggle" style="margin-bottom: 0;">8. Pantulan Kaca Layar</label>
+        <label class="switch">
+          <input type="checkbox" id="glareToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="control-group toggle-row">
+        <label class="group-label" for="shadowToggle" style="margin-bottom: 0;">9. Efek Bayangan Studio</label>
+        <label class="switch">
+          <input type="checkbox" id="shadowToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="group-label">10. Elemen Canvas (Teks &amp; Gambar)</label>
+        <div class="overlay-actions">
+          <button id="addTextBtn" class="btn-secondary" type="button">+ Tambah Teks</button>
+          <button id="addOverlayImgBtn" class="btn-secondary" type="button">+ Tambah Gambar</button>
+          <input type="file" id="overlayImageInput" accept="image/*" hidden />
+        </div>
+        <div id="overlayLayerList" class="layer-list"></div>
+
+        <div id="overlayInspector" class="overlay-inspector" style="display: none;">
+          <div id="textStyleControls" class="inspector-section" style="display: none;">
+            <textarea id="olTextInput" class="ol-textarea" rows="2" placeholder="Ketik teks..."></textarea>
+            <div class="ol-row">
+              <select id="olFontFamily" class="ol-select" aria-label="Font family">
+                <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Sans-Serif</option>
+                <option value="Georgia, 'Times New Roman', serif">Serif</option>
+                <option value="Impact, 'Arial Black', sans-serif">Display Bold</option>
+                <option value="ui-monospace, SFMono-Regular, monospace">Monospace</option>
+              </select>
+              <button id="olBoldBtn" class="ol-icon-btn active" type="button" title="Bold">B</button>
+              <button id="olItalicBtn" class="ol-icon-btn" type="button" title="Italic"><em>I</em></button>
+            </div>
+            <div class="ol-row">
+              <div class="segmented-control ol-align-group" id="olAlignGroup">
+                <button type="button" class="seg-btn" data-align="left">Kiri</button>
+                <button type="button" class="seg-btn active" data-align="center">Tengah</button>
+                <button type="button" class="seg-btn" data-align="right">Kanan</button>
+              </div>
+              <input type="color" id="olTextColor" class="ol-color-input" value="#ffffff" title="Warna Teks" />
+            </div>
+            <div class="ol-row">
+              <label class="ol-check-label">
+                <input type="checkbox" id="olBgToggle" />
+                <span>Latar Teks</span>
+              </label>
+              <input type="color" id="olBgColor" class="ol-color-input" value="#2563eb" title="Warna Latar Teks" />
+            </div>
+            <div class="padding-slider-row">
+              <span class="ol-mini-label">Ukuran</span>
+              <input type="range" id="olFontSize" min="36" max="280" step="2" value="96" />
+              <span class="color-hex" id="olFontSizeVal">96</span>
+            </div>
+          </div>
+
+          <div id="imageStyleControls" class="inspector-section" style="display: none;">
+            <div class="padding-slider-row">
+              <span class="ol-mini-label">Skala</span>
+              <input type="range" id="olImgScale" min="15" max="250" step="5" value="100" />
+              <span class="color-hex" id="olImgScaleVal">100%</span>
+            </div>
+            <div class="padding-slider-row">
+              <span class="ol-mini-label">Sudut</span>
+              <input type="range" id="olImgRadius" min="0" max="200" step="4" value="0" />
+              <span class="color-hex" id="olImgRadiusVal">0</span>
+            </div>
+          </div>
+
+          <div class="inspector-common">
+            <div class="padding-slider-row">
+              <span class="ol-mini-label">Putar</span>
+              <input type="range" id="olRotation" min="-180" max="180" step="1" value="0" />
+              <span class="color-hex" id="olRotationVal">0°</span>
+            </div>
+            <div class="padding-slider-row">
+              <span class="ol-mini-label">Opasitas</span>
+              <input type="range" id="olOpacity" min="10" max="100" step="5" value="100" />
+              <span class="color-hex" id="olOpacityVal">100%</span>
+            </div>
+            <div class="ol-row">
+              <label class="ol-check-label">
+                <input type="checkbox" id="olShadowToggle" checked />
+                <span>Bayangan</span>
+              </label>
+              <div class="segmented-control cols-2 ol-z-group" id="olZGroup">
+                <button type="button" class="seg-btn active" data-z="front">Depan</button>
+                <button type="button" class="seg-btn" data-z="back">Belakang</button>
+              </div>
+            </div>
+            <button id="olDeleteBtn" class="btn-danger" type="button">Hapus Elemen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="downloadBtn" class="btn-primary" type="button">
+          Download PNG (3200×2400)
+        </button>
+      </div>
+    </aside>
+
+    <main class="preview-stage">
+      <div class="canvas-wrapper">
+        <canvas id="mockupCanvas" width="3200" height="2400"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
